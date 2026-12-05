@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 14:41:54 by paco              #+#    #+#             */
-/*   Updated: 2026/11/28 17:32:32 by danvidal         ###   ########.fr       */
+/*   Created: 2026/11/26 14:41:54 by preynaud          #+#    #+#             */
+/*   Updated: 2026/12/05 05:49:55 by danvidal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,36 @@
 # include <limits.h>
 # include "utils.h"
 
+typedef struct s_list
+{
+	int				value;
+	int				index;
+	struct s_list	*next;
+}	t_list;
+
 typedef enum e_op
-{ SA, SB, SS, PA, PB, RA, RB, RR, RRA, RRB, RRR, OP_COUNT }	t_op;
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR,
+	OP_COUNT
+}	t_op;
 
 typedef enum e_algo
-{ SIMPLE, MEDIUM, COMPLEX, ADAPTIVE }	t_algo;
+{
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+}	t_algo;
 
 typedef struct s_ctx
 {
@@ -35,20 +60,28 @@ typedef struct s_ctx
 	size_t	count[OP_COUNT];
 }	t_ctx;
 
-/* parsing : args, intparse, ranking */
+int		apply_flags(int argc, char **argv, t_ctx *c);
+
 int		parse_args(int argc, char **argv, t_ctx *c);
-/* machine + emit : applique, imprime, compte */
+int		check_numbers(int start, int argc, char **argv);
+int		safe_atoi(char *s, int *out);
+
 void	machine_apply(t_ctx *c, t_op op);
-/* disorder */
+void	emit(t_ctx *c, t_op op);
+int		stack_swap(t_list **s);
+int		stack_push(t_list **src, t_list **dst);
+int		stack_rotate(t_list **s);
+int		stack_rrotate(t_list **s);
+
 long	count_inversions(t_list *a);
-/* strategies */
+
 void	sort_simple(t_ctx *c);
 void	sort_medium(t_ctx *c);
 void	sort_complex(t_ctx *c);
 void	sort_adaptive(t_ctx *c);
-/* bench */
+
 void	bench_print(t_ctx *c);
-/* sortie d’erreur et libération */
+
 void	error_exit(t_ctx *c);
 
 #endif

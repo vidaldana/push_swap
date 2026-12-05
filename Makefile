@@ -6,7 +6,7 @@
 #    By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 17:30:11 by danvidal          #+#    #+#              #
-#    Updated: 2026/11/28 17:32:35 by danvidal         ###   ########.fr        #
+#    Updated: 2026/12/05 05:48:26 by danvidal         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,9 +16,8 @@ CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 INCLUDES	= -I.
 
-SRCS_PARSE	= parse_flag.c parse_int.c parse_token.c parse_values.c \
-			  build_stack.c parse_args.c
-SRCS_MACHINE	= machine.c machine_ops.c machine_rev.c emit.c node_rank.c
+SRCS_PARSE	= pars/parse_flag.c pars/parse_nbr.c pars/parse_args.c
+SRCS_MACHINE	= machine.c machine_ops.c machine_rev.c emit.c
 SRCS_ALGO	= disorder.c sort_simple.c sort_medium.c sort_complex.c \
 			  sort_adaptive.c
 SRCS_MAIN	= main.c bench.c error.c

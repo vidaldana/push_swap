@@ -6,7 +6,7 @@
 #    By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 17:30:11 by danvidal          #+#    #+#              #
-#    Updated: 2026/12/05 05:48:26 by danvidal         ###   ########.fr        #
+#    Updated: 2026/12/05 06:54:39 by danvidal         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,13 +16,12 @@ CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 INCLUDES	= -I.
 
-SRCS_PARSE	= pars/parse_flag.c pars/parse_nbr.c pars/parse_args.c
+SRCS_PARSE	= parse_flag.c parse_nbr.c parse_args.c
 SRCS_MACHINE	= machine.c machine_ops.c machine_rev.c emit.c
 SRCS_ALGO	= disorder.c sort_simple.c sort_medium.c sort_complex.c \
 			  sort_adaptive.c
 SRCS_MAIN	= main.c bench.c error.c
-SRCS_UTILS	= utils/utils_str.c utils/utils_split.c utils/utils_put.c \
-			  utils/utils_list.c utils/utils_mem.c
+SRCS_UTILS	= utils_str.c utils_split.c utils_put.c utils_list.c utils_mem.c
 
 SRCS		= $(SRCS_PARSE) $(SRCS_MACHINE) $(SRCS_ALGO) $(SRCS_MAIN) \
 			  $(SRCS_UTILS)

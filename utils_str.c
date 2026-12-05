@@ -6,7 +6,7 @@
 /*   By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:11:59 by danvidal          #+#    #+#             */
-/*   Updated: 2026/11/28 17:17:43 by danvidal         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:49:24 by danvidal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,14 +61,6 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 		i++;
 	}
 	return (0);
-}
-
-int	ft_isdigit(int c)
-{
-	if (c >= '0' && c <= '9')
-		return (1);
-	else
-		return (0);
 }
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)

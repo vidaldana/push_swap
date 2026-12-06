@@ -72,6 +72,27 @@ static void	scan(t_ctx *c, int bit, t_op push, t_op rot)
 	restore(c, size - turned, turned, rot);
 }
 
+static void	sort_small(t_ctx *c)
+{
+	while (count_bit(c->a, 0, -1) > 3)
+	{
+		if (c->a->index < c->n - 3)
+			machine_apply(c, PB);
+		else
+			machine_apply(c, RA);
+	}
+	if (c->a->index == c->n - 1)
+		machine_apply(c, RA);
+	else if (c->a->next->index == c->n - 1)
+		machine_apply(c, RRA);
+	if (c->a->index > c->a->next->index)
+		machine_apply(c, SA);
+	while (c->b)
+		machine_apply(c, PA);
+	if (c->a->index > c->a->next->index)
+		machine_apply(c, SA);
+}
+
 void	sort_complex(t_ctx *c)
 {
 	int	bits;
@@ -79,6 +100,11 @@ void	sort_complex(t_ctx *c)
 
 	if (c->n < 2 || count_inversions(c->a) == 0)
 		return ;
+	if (c->n <= 5)
+	{
+		sort_small(c);
+		return ;
+	}
 	bits = 0;
 	while (((c->n - 1) >> bits) != 0)
 		bits++;

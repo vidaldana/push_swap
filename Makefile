@@ -6,7 +6,7 @@
 #    By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/28 17:30:11 by danvidal          #+#    #+#              #
-#    Updated: 2026/12/05 10:50:41 by danvidal         ###   ########.fr        #
+#    Updated: 2026/12/07 20:05:08 by danvidal         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,8 +18,8 @@ INCLUDES	= -I.
 
 SRCS_PARSE	= parse_flag.c parse_nbr.c parse_args.c
 SRCS_MACHINE	= machine.c machine_ops.c machine_rev.c emit.c
-SRCS_ALGO	= disorder.c sort_simple.c sort_medium.c sort_complex.c \
-			  sort_adaptive.c
+SRCS_ALGO	= disorder.c sort_simple.c sort_medium.c medium_back.c \
+			  sort_complex.c sort_adaptive.c
 SRCS_MAIN	= main.c bench.c error.c
 SRCS_UTILS	= utils_str.c utils_split.c utils_put.c utils_mem.c
 

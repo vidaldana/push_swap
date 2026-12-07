@@ -6,7 +6,7 @@
 /*   By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:41:54 by preynaud          #+#    #+#             */
-/*   Updated: 2026/12/05 05:49:55 by danvidal         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:30:58 by danvidal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ long	count_inversions(t_list *a);
 
 void	sort_simple(t_ctx *c);
 void	sort_medium(t_ctx *c);
+void	medium_back(t_ctx *c);
 void	sort_complex(t_ctx *c);
 void	sort_adaptive(t_ctx *c);
 

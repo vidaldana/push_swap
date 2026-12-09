@@ -84,5 +84,6 @@ void	sort_adaptive(t_ctx *c);
 void	bench_print(t_ctx *c);
 
 void	error_exit(t_ctx *c);
+void	free_stack(t_list **s);
 
 #endif

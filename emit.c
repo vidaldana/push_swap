@@ -33,7 +33,10 @@ static char	*op_name(t_op op)
 
 void	emit(t_ctx *c, t_op op)
 {
-	ft_putstr_fd(op_name(op), 1);
-	ft_putchar_fd('\n', 1);
+	if (!c->bench)
+	{
+		ft_putstr_fd(op_name(op), 1);
+		ft_putchar_fd('\n', 1);
+	}
 	c->count[op]++;
 }

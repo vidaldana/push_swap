@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   complex_sort.c                                     :+:      :+:    :+:   */
+/*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: preynaud <preynaud@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:05:59 by preynaud          #+#    #+#             */
-/*   Updated: 2026/12/05 16:22:58 by preynaud         ###   ########.fr       */
+/*   Updated: 2026/12/14 21:32:27 by preynaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static void	scan(t_ctx *c, int bit, t_op push, t_op rot)
 	restore(c, size - turned, turned, rot);
 }
 
-static void	sort_small(t_ctx *c)
+void	sort_small(t_ctx *c)
 {
 	while (count_bit(c->a, 0, -1) > 3)
 	{

@@ -12,14 +12,33 @@
 
 #include "push_swap.h"
 
-static void	free_tab(char **tab)
+static char	*join_args(int argc, char **argv, int start)
 {
-	int	i;
+	char	*str;
+	size_t	len;
+	size_t	k;
+	int		i;
 
-	i = 0;
-	while (tab[i])
-		free(tab[i++]);
-	free(tab);
+	len = 0;
+	i = start;
+	while (i < argc)
+	{
+		if (!*argv[i])
+			return (NULL);
+		len += ft_strlen(argv[i++]) + 1;
+	}
+	str = malloc(len + 1);
+	if (!str)
+		return (NULL);
+	str[len] = '\0';
+	while (--i >= start)
+	{
+		str[--len] = ' ';
+		k = ft_strlen(argv[i]);
+		while (k > 0)
+			str[--len] = argv[i][--k];
+	}
+	return (str);
 }
 
 static int	fill_stack(t_ctx *c, char **tab, int start, int end)
@@ -67,21 +86,28 @@ static void	set_index(t_list *a)
 	}
 }
 
-static int	put_args(t_ctx *c, char **tab, int start, int end)
+static int	put_args(t_ctx *c, char **tab)
 {
-	if (start >= end || !check_numbers(start, end, tab))
-		return (0);
-	if (!fill_stack(c, tab, start, end))
-		return (0);
-	set_index(c->a);
-	return (1);
+	int	n;
+	int	ok;
+
+	n = 0;
+	while (tab[n])
+		n++;
+	ok = (n > 0 && check_numbers(0, n, tab) && fill_stack(c, tab, 0, n));
+	if (ok)
+		set_index(c->a);
+	n = 0;
+	while (tab[n])
+		free(tab[n++]);
+	free(tab);
+	return (ok);
 }
 
 int	parse_args(int argc, char **argv, t_ctx *c)
 {
 	int		start;
-	int		n;
-	int		ok;
+	char	*str;
 	char	**tab;
 
 	c->a = NULL;
@@ -92,15 +118,12 @@ int	parse_args(int argc, char **argv, t_ctx *c)
 		return (0);
 	if (start == argc)
 		return (1);
-	if (argc - start > 1)
-		return (put_args(c, argv, start, argc));
-	tab = ft_split(argv[start], ' ');
+	str = join_args(argc, argv, start);
+	if (!str)
+		return (0);
+	tab = ft_split(str, ' ');
+	free(str);
 	if (!tab)
 		return (0);
-	n = 0;
-	while (tab[n])
-		n++;
-	ok = put_args(c, tab, 0, n);
-	free_tab(tab);
-	return (ok);
+	return (put_args(c, tab));
 }

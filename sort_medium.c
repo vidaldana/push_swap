@@ -6,7 +6,7 @@
 /*   By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:36:06 by danvidal          #+#    #+#             */
-/*   Updated: 2026/12/07 20:10:09 by danvidal         ###   ########.fr       */
+/*   Updated: 2026/12/14 21:39:24 by danvidal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,13 @@ void	sort_medium(t_ctx *c)
 	int	k;
 	int	i;
 
+	if (count_inversions(c->a) == 0)
+		return ;
+	if (c->n <= 5)
+	{
+		sort_small(c);
+		return ;
+	}
 	k = chunk_count(c->n);
 	i = 0;
 	while (i < k)

@@ -6,68 +6,74 @@
 /*   By: danvidal <danvidal@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:27:15 by danvidal          #+#    #+#             */
-/*   Updated: 2026/12/05 23:42:15 by danvidal         ###   ########.fr       */
+/*   Updated: 2026/12/14 23:22:06 by danvidal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	max_pos(t_list *b)
+static int	pos_of(t_list *b, int rank)
 {
-	int		pos;
-	int		best;
-	int		max_index;
-	t_list	*current;
+	int	pos;
 
 	pos = 0;
-	best = 0;
-	max_index = b->index;
-	current = b;
-	while (current)
+	while (b->index != rank)
 	{
-		if (current->index > max_index)
-		{
-			max_index = current->index;
-			best = pos;
-		}
 		pos++;
-		current = current->next;
+		b = b->next;
 	}
-	return (best);
+	return (pos);
 }
 
-static void	bring_max(t_ctx *c, int pos, int size)
+static int	dist(int pos, int size)
 {
+	if (pos <= size / 2)
+		return (pos);
+	return (size - pos);
+}
+
+static void	take(t_ctx *c, int rank, int size)
+{
+	int	pos;
 	int	i;
 
+	pos = pos_of(c->b, rank);
 	i = 0;
-	if (pos <= size / 2)
+	while (i < dist(pos, size))
 	{
-		while (i < pos)
-		{
+		if (pos <= size / 2)
 			machine_apply(c, RB);
-			i++;
-		}
-	}
-	else
-	{
-		while (i < size - pos)
-		{
+		else
 			machine_apply(c, RRB);
-			i++;
-		}
+		i++;
 	}
+	machine_apply(c, PA);
 }
 
 void	medium_back(t_ctx *c)
 {
 	int	size;
+	int	p1;
+	int	p2;
 
 	size = c->n;
 	while (size > 0)
 	{
-		bring_max(c, max_pos(c->b), size);
-		machine_apply(c, PA);
-		size--;
+		p1 = dist(pos_of(c->b, size - 1), size);
+		p2 = size;
+		if (size > 1)
+			p2 = dist(pos_of(c->b, size - 2), size);
+		if (p2 < p1)
+		{
+			take(c, size - 2, size);
+			take(c, size - 1, size - 1);
+			machine_apply(c, SA);
+			size -= 2;
+		}
+		else
+		{
+			take(c, size - 1, size);
+			size--;
+		}
 	}
 }
